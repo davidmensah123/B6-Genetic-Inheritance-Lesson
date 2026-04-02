@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genetic Inheritance Interactive Study Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .punnett-grid {
+            display: grid;
+            grid-template-columns: 50px 100px 100px;
+            grid-template-rows: 50px 100px 100px;
+            gap: 4px;
+            max-width: 260px;
+            margin: 20px auto;
+        }
+        .punnett-cell {
+            background: white;
+            border: 2px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.25rem;
+            border-radius: 8px;
+        }
+        .punnett-header {
+            background: #f1f5f9;
+            color: #475569;
+        }
+        .drop-zone {
+            min-height: 50px;
+            border: 2px dashed #cbd5e1;
+            transition: all 0.2s;
+        }
+        .drop-zone.active {
+            border-color: #3b82f6;
+            background: #eff6ff;
+        }
+        .pedigree-svg {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+
+    <!-- Navigation Header -->
+    <nav class="bg-blue-600 text-white p-4 sticky top-0 z-50 shadow-md">
+        <div class="max-row mx-auto flex flex-wrap justify-between items-center px-4">
+            <h1 class="text-xl font-bold uppercase tracking-tight">Genetic Inheritance</h1>
+            <div class="space-x-4 text-sm font-medium">
+                <a href="#objectives" class="hover:underline">Objectives</a>
+                <a href="#genes" class="hover:underline">Genes</a>
+                <a href="#punnett" class="hover:underline">Punnett Squares</a>
+                <a href="#sex" class="hover:underline">Sex</a>
+                <a href="#disorders" class="hover:underline">Disorders</a>
+                <a href="#pedigree" class="hover:underline">Pedigree</a>
+                <a href="#screening" class="hover:underline">Screening</a>
+                <a href="#progress" class="hover:underline">Progress Check</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto p-6 space-y-12">
+
+        <!-- Learning Objectives -->
+        <section id="objectives" class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold text-blue-800 mb-4">Learning Objectives</h2>
+            <ul class="space-y-3 list-disc pl-5 text-lg">
+                <li>Describe how characteristics are inherited from parents.</li>
+                <li>Use a Punnett square to predict the probability of inheriting a particular trait.</li>
+                <li>Describe economic, social, and ethical issues concerning embryo screening.</li>
+            </ul>
+        </section>
+
+        <!-- DNA Illustration Section -->
+        <section id="genes" class="grid md:grid-cols-2 gap-8 items-center">
+            <div class="space-y-4">
+                <h2 class="text-3xl font-bold text-slate-900">Genes & Alleles</h2>
+                <p class="text-lg text-slate-600 leading-relaxed">
+                    A <span class="font-bold text-blue-600">gene</span> is a small section of DNA that codes for a characteristic. 
+                    Different versions of the same gene are called <span class="font-bold text-blue-600">alleles</span>.
+                </p>
+                <div class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
+                    <p class="font-semibold">Example: Height & Eyes</p>
+                    <p>Tall (T) vs Short (t)</p>
+                    <p>Brown eyes (B) vs Blue eyes (b)</p>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="p-3 bg-white border border-slate-200 rounded shadow-sm">
+                        <h4 class="font-bold text-indigo-700">Dominant</h4>
+                        <p class="text-sm">Expressed even if only one is present (T or B).</p>
+                    </div>
+                    <div class="p-3 bg-white border border-slate-200 rounded shadow-sm">
+                        <h4 class="font-bold text-indigo-700">Recessive</h4>
+                        <p class="text-sm">Only expressed if two copies are present (t or b).</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-inner border border-slate-200 flex justify-center">
+                <svg width="200" height="300" viewBox="0 0 200 300">
+                    <defs>
+                        <linearGradient id="dnaGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#1d4ed8;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <g transform="translate(100,20)">
+                        <path d="M-40,0 Q0,50 40,0 T-40,100 Q0,150 40,100 T-40,200 Q0,250 40,200" fill="none" stroke="url(#dnaGrad)" stroke-width="8" />
+                        <path d="M40,0 Q0,50 -40,0 T40,100 Q0,150 -40,100 T40,200 Q0,250 -40,200" fill="none" stroke="#94a3b8" stroke-width="8" opacity="0.6" />
+                        <line x1="-35" y1="25" x2="35" y2="25" stroke="#cbd5e1" stroke-width="4" />
+                        <line x1="-35" y1="75" x2="35" y2="75" stroke="#cbd5e1" stroke-width="4" />
+                        <line x1="-35" y1="125" x2="35" y2="125" stroke="#cbd5e1" stroke-width="4" />
+                        <line x1="-35" y1="175" x2="35" y2="175" stroke="#cbd5e1" stroke-width="4" />
+                    </g>
+                    <text x="100" y="280" text-anchor="middle" font-weight="bold" fill="#475569">DNA Molecule</text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Interactive Vocabulary Match -->
+        <section class="bg-slate-900 text-white p-8 rounded-2xl shadow-xl">
+            <h2 class="text-2xl font-bold mb-6 text-center">Terminology Match</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-2">
+                    <div class="p-3 bg-slate-800 rounded cursor-move hover:bg-slate-700 transition" draggable="true" ondragstart="drag(event)" id="term1">Homozygous</div>
+                    <div class="p-3 bg-slate-800 rounded cursor-move hover:bg-slate-700 transition" draggable="true" ondragstart="drag(event)" id="term2">Heterozygous</div>
+                    <div class="p-3 bg-slate-800 rounded cursor-move hover:bg-slate-700 transition" draggable="true" ondragstart="drag(event)" id="term3">Phenotype</div>
+                    <div class="p-3 bg-slate-800 rounded cursor-move hover:bg-slate-700 transition" draggable="true" ondragstart="drag(event)" id="term4">Genotype</div>
+                </div>
+                <div class="space-y-4">
+                    <div class="space-y-1">
+                        <p class="text-xs text-slate-400 uppercase">Drop here: Physical appearance</p>
+                        <div class="drop-zone p-3 rounded bg-slate-800" ondrop="drop(event, 'term3')" ondragover="allowDrop(event)"></div>
+                    </div>
+                    <div class="space-y-1">
+                        <p class="text-xs text-slate-400 uppercase">Drop here: Same alleles (TT or tt)</p>
+                        <div class="drop-zone p-3 rounded bg-slate-800" ondrop="drop(event, 'term1')" ondragover="allowDrop(event)"></div>
+                    </div>
+                    <div class="space-y-1">
+                        <p class="text-xs text-slate-400 uppercase">Drop here: Genetic makeup (alleles)</p>
+                        <div class="drop-zone p-3 rounded bg-slate-800" ondrop="drop(event, 'term4')" ondragover="allowDrop(event)"></div>
+                    </div>
+                    <div class="space-y-1">
+                        <p class="text-xs text-slate-400 uppercase">Drop here: Different alleles (Tt)</p>
+                        <div class="drop-zone p-3 rounded bg-slate-800" ondrop="drop(event, 'term2')" ondragover="allowDrop(event)"></div>
+                    </div>
+                </div>
+            </div>
+            <p id="matchMsg" class="mt-4 text-center font-bold text-green-400 hidden">Perfect Match!</p>
+        </section>
+
+        <!-- Punnett Square Interactive -->
+        <section id="punnett" class="space-y-8">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold">Predicting Inheritance</h2>
+                <p class="text-slate-600 mt-2">Use the Punnett square to calculate probabilities of traits.</p>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex flex-col md:flex-row items-center justify-around gap-8">
+                    <div class="space-y-4 w-full md:w-1/3">
+                        <h3 class="font-bold text-xl">Inheritance Cross</h3>
+                        <p class="text-sm text-slate-500">Pick a characteristic then set parent genotypes.</p>
+                        <select id="traitSelect" onchange="calculatePunnett()" class="w-full p-2 border rounded-lg bg-blue-50 font-bold mb-4">
+                            <option value="Height">Height (T=Tall, t=Short)</option>
+                            <option value="Eyes">Eye Color (B=Brown, b=Blue)</option>
+                            <option value="Petals">Flower Color (R=Red, r=White)</option>
+                        </select>
+                        <div class="space-y-2">
+                            <label class="block text-sm font-medium text-slate-700">Father (Left):</label>
+                            <select id="parent1" onchange="calculatePunnett()" class="w-full p-2 border rounded-lg">
+                                <option value="Tt">Heterozygous (Tt)</option>
+                                <option value="TT">Homozygous Dominant (TT)</option>
+                                <option value="tt">Homozygous Recessive (tt)</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block text-sm font-medium text-slate-700">Mother (Top):</label>
+                            <select id="parent2" onchange="calculatePunnett()" class="w-full p-2 border rounded-lg">
+                                <option value="tt">Homozygous Recessive (tt)</option>
+                                <option value="TT">Homozygous Dominant (TT)</option>
+                                <option value="Tt">Heterozygous (Tt)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="punnett-grid">
+                        <div class="punnett-cell border-none"></div>
+                        <div id="m1" class="punnett-cell punnett-header">t</div>
+                        <div id="m2" class="punnett-cell punnett-header">t</div>
+                        <div id="f1" class="punnett-cell punnett-header">T</div>
+                        <div id="c1" class="punnett-cell">Tt</div>
+                        <div id="c2" class="punnett-cell">Tt</div>
+                        <div id="f2" class="punnett-cell punnett-header">t</div>
+                        <div id="c3" class="punnett-cell">tt</div>
+                        <div id="c4" class="punnett-cell">tt</div>
+                    </div>
+
+                    <div id="punnettResults" class="w-full md:w-1/3 p-4 bg-slate-50 rounded-xl border border-slate-100">
+                        <h4 class="font-bold mb-2">Results:</h4>
+                        <p><span id="labelDom">Dominant</span>: <span id="probDom" class="font-bold text-blue-600">50%</span></p>
+                        <p><span id="labelRec">Recessive</span>: <span id="probRec" class="font-bold text-blue-600">50%</span></p>
+                        <hr class="my-2">
+                        <p class="text-xs text-slate-400">Homozygous Dominant: <span id="probHD" class="font-bold">0%</span></p>
+                        <p class="text-xs text-slate-400">Heterozygous: <span id="probHet" class="font-bold">50%</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sex Determination Section -->
+        <section id="sex" class="bg-indigo-50 p-8 rounded-2xl border border-indigo-100">
+            <h2 class="text-2xl font-bold text-indigo-900 mb-6 text-center">Sex Determination</h2>
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="space-y-4">
+                    <p>Human gametes (sperm and egg) contain 23 chromosomes. When they fuse, the embryo contains 23 pairs (46 total).</p>
+                    <ul class="space-y-2">
+                        <li><span class="font-bold">Sperm:</span> Carry either X or Y chromosome (XY).</li>
+                        <li><span class="font-bold">Egg:</span> Carry only X chromosome (XX).</li>
+                    </ul>
+                    <div class="p-4 bg-white rounded-lg border border-indigo-200 shadow-sm">
+                        <p class="text-center font-bold text-indigo-600">Probability of Male or Female is always 50% (½).</p>
+                    </div>
+                </div>
+                <div class="flex justify-center">
+                    <div class="punnett-grid scale-90">
+                        <div class="punnett-cell border-none"></div>
+                        <div class="punnett-cell punnett-header text-blue-600">X</div>
+                        <div class="punnett-cell punnett-header text-blue-600">X</div>
+                        <div class="punnett-cell punnett-header text-indigo-600">X</div>
+                        <div class="punnett-cell">XX</div>
+                        <div class="punnett-cell">XX</div>
+                        <div class="punnett-cell punnett-header text-indigo-600">Y</div>
+                        <div class="punnett-cell">XY</div>
+                        <div class="punnett-cell">XY</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Inherited Disorders -->
+        <section id="disorders" class="grid md:grid-cols-2 gap-8">
+            <div class="bg-red-50 p-6 rounded-2xl border border-red-100">
+                <h3 class="text-xl font-bold text-red-800 mb-3">Recessive Disorders</h3>
+                <div class="mb-4">
+                    <p class="font-bold text-red-600">Cystic Fibrosis & Sickle Cell</p>
+                    <p class="text-sm text-red-700">Mucus builds up in lungs or abnormal red blood cells. Both parents must carry the allele.</p>
+                </div>
+                <div class="bg-white p-3 rounded-lg border border-red-200">
+                    <p class="text-xs uppercase font-bold text-slate-400">Progress Check Scenario</p>
+                    <p class="text-sm italic">"If a father has Sickle Cell (ss) and a mother is a carrier (Ss), the probability of a child having the condition is 50%."</p>
+                </div>
+            </div>
+            <div class="bg-blue-50 p-6 rounded-2xl border border-blue-100">
+                <h3 class="text-xl font-bold text-blue-800 mb-3">Dominant Disorders</h3>
+                <div class="mb-4">
+                    <p class="font-bold text-blue-600">Polydactyly & Huntington's</p>
+                    <p class="text-sm text-blue-700">Extra fingers/toes or brain deterioration. Only one parent needs to pass the allele (P or H).</p>
+                </div>
+                <div class="bg-white p-3 rounded-lg border border-red-200">
+                    <p class="text-xs uppercase font-bold text-slate-400">Progress Check Scenario</p>
+                    <p class="text-sm italic">"If a mother has Polydactyly (PP) and a father is unaffected (pp), there is a 100% probability the child will inherit it."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Family Pedigree -->
+        <section id="pedigree" class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold mb-4 text-blue-800">Family Pedigree Diagrams</h2>
+            <p class="mb-6 text-slate-600">Pedigree diagrams show how genetic disorders are passed down through generations. Below is a diagram showing the inheritance of Cystic Fibrosis (Recessive).</p>
+            
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <!-- SVG Pedigree Diagram -->
+                <div class="bg-slate-50 p-6 rounded-xl border border-slate-100 flex justify-center">
+                    <svg width="300" height="220" viewBox="0 0 300 220" class="pedigree-svg">
+                        <defs>
+                            <linearGradient id="carrierGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="50%" stop-color="#94a3b8" />
+                                <stop offset="50%" stop-color="#fff" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Parent Generation -->
+                        <rect x="70" y="20" width="30" height="30" fill="url(#carrierGrad)" stroke="#1e293b" stroke-width="2" /> <!-- 1 -->
+                        <text x="85" y="65" text-anchor="middle" class="text-xs font-bold" fill="#1e293b">1 (Cc)</text>
+                        
+                        <line x1="100" y1="35" x2="180" y2="35" stroke="#1e293b" stroke-width="2" />
+                        
+                        <circle cx="210" cy="35" r="15" fill="url(#carrierGrad)" stroke="#1e293b" stroke-width="2" /> <!-- 2 -->
+                        <text x="210" y="65" text-anchor="middle" class="text-xs font-bold" fill="#1e293b">2 (Cc)</text>
+                        
+                        <!-- Connecting lines to offspring -->
+                        <line x1="140" y1="35" x2="140" y2="90" stroke="#1e293b" stroke-width="2" />
+                        <line x1="40" y1="90" x2="250" y2="90" stroke="#1e293b" stroke-width="2" />
+                        
+                        <line x1="40" y1="90" x2="40" y2="120" stroke="#1e293b" stroke-width="2" />
+                        <line x1="110" y1="90" x2="110" y2="120" stroke="#1e293b" stroke-width="2" />
+                        <line x1="180" y1="90" x2="180" y2="120" stroke="#1e293b" stroke-width="2" />
+                        <line x1="250" y1="90" x2="250" y2="120" stroke="#1e293b" stroke-width="2" />
+                        
+                        <!-- Offspring -->
+                        <circle cx="40" cy="135" r="15" fill="#1e293b" stroke="#1e293b" stroke-width="2" /> <!-- 3 (Affected) -->
+                        <text x="40" y="165" text-anchor="middle" class="text-xs font-bold" fill="#1e293b">3 (ss)</text>
+                        
+                        <rect x="95" y="120" width="30" height="30" fill="#fff" stroke="#1e293b" stroke-width="2" /> <!-- 4 -->
+                        <text x="110" y="165" text-anchor="middle" class="text-xs font-bold" fill="#1e293b">4 (SC)</text>
+                        
+                        <circle cx="180" cy="135" r="15" fill="#fff" stroke="#1e293b" stroke-width="2" /> <!-- 5 -->
+                        <text x="180" y="165" text-anchor="middle" class="text-xs font-bold" fill="#1e293b">5 (SC)</text>
+                        
+                        <rect x="235" y="120" width="30" height="30" fill="url(#carrierGrad)" stroke="#1e293b" stroke-width="2" /> <!-- 6 -->
+                        <text x="250" y="165" text-anchor="middle" class="text-xs font-bold" fill="#1e293b">6 (Cc)</text>
+                    </svg>
+                </div>
+
+                <div class="space-y-4">
+                    <h4 class="font-bold">Key Symbols:</h4>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-6 h-6 border-2 border-slate-800"></div> <span>Unaffected Male</span>
+                        <div class="w-6 h-6 border-2 border-slate-800 rounded-full"></div> <span>Unaffected Female</span>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-6 h-6 bg-slate-800"></div> <span>Affected Person</span>
+                        <div class="w-6 h-6 border-2 border-slate-800 bg-gradient-to-r from-slate-400 to-white"></div> <span>Carrier (Cc)</span>
+                    </div>
+                    <div class="p-4 bg-blue-50 rounded-lg text-sm border border-blue-100">
+                        <p><span class="font-bold">Analysis:</span> Parent 1 and 2 are both carriers. They have one affected child (3) and one carrier child (6). This confirms the disorder is recessive.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Embryo Screening Detail -->
+        <section id="screening" class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold mb-6 text-center">Embryo Screening Procedures</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="p-4 border border-blue-100 rounded-xl bg-blue-50/50">
+                    <h4 class="font-bold text-blue-700 mb-2">Preimplantation (PGD)</h4>
+                    <p class="text-sm">Cells from embryos created via IVF are tested for specific disease-causing alleles before implantation.</p>
+                </div>
+                <div class="p-4 border border-blue-100 rounded-xl bg-blue-50/50">
+                    <h4 class="font-bold text-blue-700 mb-2">Antenatal Testing</h4>
+                    <p class="text-sm">DNA of high-risk couples is tested during pregnancy to check the baby for genetic disorders.</p>
+                </div>
+                <div class="p-4 border border-blue-100 rounded-xl bg-blue-50/50">
+                    <h4 class="font-bold text-blue-700 mb-2">Neonatal Testing</h4>
+                    <p class="text-sm">Newborn "heel prick" blood tests (spot testing) to check for disorders like CF or PKU for early treatment.</p>
+                </div>
+            </div>
+
+            <div class="mt-8 grid md:grid-cols-2 gap-8">
+                <div class="space-y-4">
+                    <h3 class="font-bold text-green-700 flex items-center">
+                        <span class="mr-2">✓</span> Advantages
+                    </h3>
+                    <ul class="space-y-2 list-disc pl-5 text-sm">
+                        <li>Saves healthcare systems (NHS) money long-term.</li>
+                        <li>Prevents severe physical and mental suffering.</li>
+                        <li>Laws in place to stop abuse of screening.</li>
+                    </ul>
+                </div>
+                <div class="space-y-4">
+                    <h3 class="font-bold text-red-700 flex items-center">
+                        <span class="mr-2">✗</span> Disadvantages
+                    </h3>
+                    <ul class="space-y-2 list-disc pl-5 text-sm">
+                        <li>Risk of "Designer Babies" (unethical selection).</li>
+                        <li>Implies people with disorders are "undesirable".</li>
+                        <li>It is initially very expensive.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROGRESS CHECK SECTION (Moved to end of main content) -->
+        <section id="progress" class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold mb-6 text-blue-800 border-b pb-2">Progress Check</h2>
+            <div class="space-y-8">
+                <div class="space-y-2">
+                    <p class="font-bold">1. What is an allele?</p>
+                    <textarea id="ans1" rows="2" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Enter your answer..."></textarea>
+                    <button onclick="markTextAnswer(1)" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition">Submit Answer</button>
+                    <p id="fb1" class="text-sm mt-2 font-medium hidden"></p>
+                </div>
+
+                <div class="space-y-2">
+                    <p class="font-bold">2. Describe the difference between a dominant and recessive allele?</p>
+                    <textarea id="ans2" rows="3" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Enter your answer..."></textarea>
+                    <button onclick="markTextAnswer(2)" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition">Submit Answer</button>
+                    <p id="fb2" class="text-sm mt-2 font-medium hidden"></p>
+                </div>
+
+                <div class="space-y-2">
+                    <p class="font-bold">3. Evaluate embryo screening.</p>
+                    <textarea id="ans3" rows="4" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Think about advantages, disadvantages, and ethics..."></textarea>
+                    <button onclick="markTextAnswer(3)" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition">Submit Answer</button>
+                    <p id="fb3" class="text-sm mt-2 font-medium hidden"></p>
+                </div>
+
+                <div class="pt-6 border-t border-slate-100">
+                    <p class="font-bold mb-4">4. The pedigree diagram below shows the inheritance of Tay-Sachs disease which affects the nervous system in a family. (R = dominant allele, r = recessive allele)</p>
+                    <div class="grid md:grid-cols-2 gap-8 items-center bg-slate-50 p-6 rounded-xl border border-slate-200">
+                        <div class="flex flex-col items-center">
+                            <svg width="280" height="240" viewBox="0 0 280 240" class="bg-white p-4 rounded shadow-inner">
+                                <rect x="110" y="10" width="30" height="30" fill="#86efac" stroke="#1e293b" stroke-width="2" /> <!-- A -->
+                                <text x="125" y="30" text-anchor="middle" class="text-sm font-bold" fill="#1e293b">A</text>
+                                <line x1="140" y1="25" x2="190" y2="25" stroke="#1e293b" stroke-width="2" />
+                                <circle cx="205" cy="25" r="15" fill="#f87171" stroke="#1e293b" stroke-width="2" /> <!-- B -->
+                                <text x="205" y="30" text-anchor="middle" class="text-sm font-bold" fill="#1e293b">B</text>
+                                <line x1="165" y1="25" x2="165" y2="70" stroke="#1e293b" stroke-width="2" />
+                                <line x1="125" y1="70" x2="265" y2="70" stroke="#1e293b" stroke-width="2" />
+                                <line x1="125" y1="70" x2="125" y2="90" stroke="#1e293b" stroke-width="2" />
+                                <rect x="110" y="90" width="30" height="30" fill="#86efac" stroke="#1e293b" stroke-width="2" /> <!-- C -->
+                                <text x="125" y="110" text-anchor="middle" class="text-sm font-bold" fill="#1e293b">C</text>
+                                <line x1="195" y1="70" x2="195" y2="90" stroke="#1e293b" stroke-width="2" />
+                                <circle cx="195" cy="105" r="15" fill="#86efac" stroke="#1e293b" stroke-width="2" /> <!-- D -->
+                                <text x="195" y="110" text-anchor="middle" class="text-sm font-bold" fill="#1e293b">D</text>
+                                <line x1="265" y1="70" x2="265" y2="90" stroke="#1e293b" stroke-width="2" />
+                                <circle cx="265" cy="105" r="15" fill="#f87171" stroke="#1e293b" stroke-width="2" /> <!-- E -->
+                                <text x="265" y="110" text-anchor="middle" class="text-sm font-bold" fill="#1e293b">E</text>
+                                <circle cx="25" cy="105" r="15" fill="#f87171" stroke="#1e293b" stroke-width="2" /> <!-- G -->
+                                <text x="25" y="110" text-anchor="middle" class="text-sm font-bold" fill="#1e293b">G</text>
+                                <line x1="40" y1="105" x2="110" y2="105" stroke="#1e293b" stroke-width="2" />
+                                <line x1="65" y1="105" x2="65" y2="150" stroke="#1e293b" stroke-width="2" />
+                                <rect x="50" y="150" width="30" height="30" fill="#86efac" stroke="#1e293b" stroke-width="2" /> <!-- F -->
+                                <text x="65" y="170" text-anchor="middle" class="text-sm font-bold" fill="#1e293b">F</text>
+                                
+                                <!-- Diagram Key -->
+                                <g transform="translate(10, 195)">
+                                    <rect width="12" height="12" fill="#86efac" stroke="#1e293b" stroke-width="1" />
+                                    <text x="18" y="10" font-size="10" fill="#1e293b">Unaffected</text>
+                                    
+                                    <rect y="20" width="12" height="12" fill="#f87171" stroke="#1e293b" stroke-width="1" />
+                                    <text x="18" y="30" font-size="10" fill="#1e293b">Affected</text>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="space-y-6">
+                            <div class="space-y-2">
+                                <p class="text-sm">i. What is the genotype of person <span class="font-bold">A</span>? (Use R/r)</p>
+                                <input type="text" id="ans4a" class="p-2 border rounded w-full outline-none" placeholder="e.g. RR">
+                                <button onclick="mark4a()" class="text-xs bg-slate-700 text-white px-3 py-1 rounded">Check</button>
+                                <p id="fb4a" class="text-xs font-bold mt-1 hidden"></p>
+                            </div>
+                            <hr>
+                            <div class="space-y-2">
+                                <p class="text-sm">ii. Using a Punnett square, calculate the probability (%) of parent <span class="font-bold">G</span> and <span class="font-bold">C</span> having a child with Tay-Sachs disease.</p>
+                                <div class="flex space-x-2 items-center">
+                                    <input type="number" id="ans4b" class="p-2 border rounded w-24 outline-none" placeholder="0">
+                                    <span class="font-bold">%</span>
+                                </div>
+                                <button onclick="mark4b()" class="text-xs bg-slate-700 text-white px-3 py-1 rounded">Check</button>
+                                <p id="fb4b" class="text-xs font-bold mt-1 hidden"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-200 p-8 text-center text-slate-500 text-sm">
+        <p>© 2023 - Interactive Science Series</p>
+    </footer>
+
+    <script>
+        // Drag and Drop Logic
+        function allowDrop(ev) {
+            ev.preventDefault();
+            ev.target.classList.add('active');
+        }
+
+        function drag(ev) {
+            ev.dataTransfer.setData("text", ev.target.id);
+        }
+
+        let matchedCount = 0;
+        function drop(ev, correctId) {
+            ev.preventDefault();
+            ev.target.classList.remove('active');
+            var data = ev.dataTransfer.getData("text");
+            
+            if (data === correctId) {
+                const draggedEl = document.getElementById(data);
+                ev.target.appendChild(draggedEl);
+                ev.target.classList.add('bg-green-800');
+                draggedEl.setAttribute('draggable', 'false');
+                draggedEl.classList.remove('cursor-move', 'hover:bg-slate-700');
+                draggedEl.classList.add('bg-green-600');
+                matchedCount++;
+                if (matchedCount === 4) {
+                    document.getElementById('matchMsg').classList.remove('hidden');
+                }
+            } else {
+                ev.target.classList.add('bg-red-900');
+                setTimeout(() => ev.target.classList.remove('bg-red-900'), 500);
+            }
+        }
+
+        // Punnett Square Logic
+        function calculatePunnett() {
+            const p1 = document.getElementById('parent1').value;
+            const p2 = document.getElementById('parent2').value;
+            const trait = document.getElementById('traitSelect').value;
+
+            let domSym = 'A', recSym = 'a';
+            let domLabel = 'Dominant', recLabel = 'Recessive';
+
+            if (trait === 'Height') { domSym = 'T'; recSym = 't'; domLabel = 'Tall'; recLabel = 'Short'; }
+            else if (trait === 'Eyes') { domSym = 'B'; recSym = 'b'; domLabel = 'Brown Eyes'; recLabel = 'Blue Eyes'; }
+            else if (trait === 'Petals') { domSym = 'R'; recSym = 'r'; domLabel = 'Red Petals'; recLabel = 'White Petals'; }
+
+            const f1 = p1[0] === 'T' || p1[0] === 'B' || p1[0] === 'R' ? domSym : recSym;
+            const f2 = p1[1] === 'T' || p1[1] === 'B' || p1[1] === 'R' ? domSym : recSym;
+            const m1 = p2[0] === 'T' || p2[0] === 'B' || p2[0] === 'R' ? domSym : recSym;
+            const m2 = p2[1] === 'T' || p2[1] === 'B' || p2[1] === 'R' ? domSym : recSym;
+
+            document.getElementById('f1').innerText = f1;
+            document.getElementById('f2').innerText = f2;
+            document.getElementById('m1').innerText = m1;
+            document.getElementById('m2').innerText = m2;
+
+            const combine = (a, b) => {
+                const arr = [a, b].sort();
+                if (arr.includes(domSym) && arr.includes(recSym)) return domSym + recSym;
+                return arr.join('');
+            };
+
+            const c1 = combine(f1, m1);
+            const c2 = combine(f1, m2);
+            const c3 = combine(f2, m1);
+            const c4 = combine(f2, m2);
+
+            document.getElementById('c1').innerText = c1;
+            document.getElementById('c2').innerText = c2;
+            document.getElementById('c3').innerText = c3;
+            document.getElementById('c4').innerText = c4;
+
+            const cells = [c1, c2, c3, c4];
+            const domCount = cells.filter(c => c.includes(domSym)).length;
+            const hdCount = cells.filter(c => c === domSym + domSym).length;
+            const hetCount = cells.filter(c => c === domSym + recSym).length;
+
+            document.getElementById('labelDom').innerText = domLabel;
+            document.getElementById('labelRec').innerText = recLabel;
+            document.getElementById('probDom').innerText = (domCount / 4 * 100) + '%';
+            document.getElementById('probRec').innerText = ((4 - domCount) / 4 * 100) + '%';
+            document.getElementById('probHD').innerText = (hdCount / 4 * 100) + '%';
+            document.getElementById('probHet').innerText = (hetCount / 4 * 100) + '%';
+        }
+
+        // Automatic Marking Logic for Progress Check
+        function markTextAnswer(qNum) {
+            const input = document.getElementById('ans' + qNum).value.toLowerCase();
+            const feedback = document.getElementById('fb' + qNum);
+            feedback.classList.remove('hidden', 'text-green-600', 'text-red-600', 'text-blue-600');
+            
+            let isCorrect = false;
+            let response = "";
+
+            if (qNum === 1) {
+                if (input.includes('version') && input.includes('gene')) {
+                    isCorrect = true;
+                    response = "Correct! An allele is a different version of the same gene.";
+                } else {
+                    response = "Nearly. Remember that an allele is a 'version' of a 'gene'.";
+                }
+            } else if (qNum === 2) {
+                const hasDom = (input.includes('dominant') && input.includes('always')) || input.includes('heterozygous');
+                const hasRec = (input.includes('recessive') && (input.includes('homozygous') || input.includes('two copies')));
+                if (hasDom && hasRec) {
+                    isCorrect = true;
+                    response = "Great description! Dominant alleles express even with one copy, while recessive require two.";
+                } else {
+                    response = "Make sure to mention that dominant alleles always express, but recessive only express in homozygous pairs.";
+                }
+            } else if (qNum === 3) {
+                const hasPros = input.includes('save') || input.includes('nhs') || input.includes('suffering');
+                const hasCons = input.includes('expensive') || input.includes('ethics') || input.includes('designer') || input.includes('undesirable');
+                if (hasPros && hasCons) {
+                    isCorrect = true;
+                    response = "Excellent evaluation! You covered both the benefits and the ethical concerns.";
+                } else {
+                    response = "Try to include both advantages (like saving NHS money) and disadvantages (like ethical issues or cost).";
+                    feedback.classList.add('text-blue-600');
+                }
+            }
+
+            feedback.innerText = response;
+            feedback.classList.add(isCorrect ? 'text-green-600' : (qNum === 3 ? 'text-blue-600' : 'text-red-600'));
+            feedback.classList.remove('hidden');
+        }
+
+        function mark4a() {
+            const val = document.getElementById('ans4a').value.trim();
+            const fb = document.getElementById('fb4a');
+            fb.classList.remove('hidden', 'text-green-600', 'text-red-600');
+            
+            // Correct answer is Rr or rR (Heterozygous carrier)
+            // RR is unaffected but cannot have an affected child (E is rr).
+            // rr is affected, but person A is shown as green (unaffected).
+            
+            if (val === 'Rr' || val === 'rR') {
+                fb.innerText = "Correct! Person A is Rr (Heterozygous carrier) because they are unaffected but have an affected child (E).";
+                fb.classList.add('text-green-600');
+            } else if (val.toUpperCase() === 'RR') {
+                fb.innerText = "Incorrect. If Person A was RR, they could not have an affected child (E).";
+                fb.classList.add('text-red-600');
+            } else if (val.toLowerCase() === 'rr') {
+                fb.innerText = "Incorrect. Person A is unaffected (Green), so they cannot be rr (Affected).";
+                fb.classList.add('text-red-600');
+            } else {
+                fb.innerText = "Try again. Person A is unaffected but must carry the 'r' allele to pass it to child E. Use 'R' for dominant and 'r' for recessive.";
+                fb.classList.add('text-red-600');
+            }
+            fb.classList.remove('hidden');
+        }
+
+        function mark4b() {
+            const val = document.getElementById('ans4b').value;
+            const fb = document.getElementById('fb4b');
+            fb.classList.remove('hidden', 'text-green-600', 'text-red-600');
+            
+            // Parent G is affected (rr). 
+            // Parent C is unaffected but child of A(Rr) and B(rr). A Punnett square of Rr x rr shows 50% Rr and 50% rr.
+            // Since C is unaffected, C must be Rr.
+            // Cross between G (rr) and C (Rr) is 50% Rr (unaffected carrier) and 50% rr (affected).
+            if (val == 50) {
+                fb.innerText = "Correct! Parent G is affected (rr) and Parent C is a carrier (Rr). The probability of an affected child is 50%.";
+                fb.classList.add('text-green-600');
+            } else {
+                fb.innerText = "Incorrect. Parent G is affected (rr) and C is a carrier (Rr). Calculate that cross using a Punnett square.";
+                fb.classList.add('text-red-600');
+            }
+            fb.classList.remove('hidden');
+        }
+
+        window.onload = calculatePunnett;
+    </script>
+</body>
+</html>
